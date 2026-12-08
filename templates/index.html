@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestGen AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 0;
+            padding: 40px 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 110px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        h2 {
+            color: #334155;
+            margin-top: 35px;
+        }
+
+        .results {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .total {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #4338ca;
+        }
+
+        .error {
+            color: red;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TestGen AI</h1>
+
+    <p class="subtitle">
+        AI-Powered Test Case Generator
+        <br>
+        Generate positive, negative and edge test cases
+    </p>
+
+    <h3>Enter Your Test Inputs</h3>
+
+    <form method="POST" action="/">
+        <textarea
+            name="numbers"
+            placeholder="Example: 10, -5, 0, 25, -8"
+            required>{{ request.form.get('numbers', '') }}</textarea>
+
+        <button type="submit">
+            Generate Test Cases
+        </button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if test_cases %}
+
+        <h2>Generated Test Cases</h2>
+
+        <div class="results">
+            <table>
+                <tr>
+                    <th>Test Case ID</th>
+                    <th>Input</th>
+                    <th>Expected Output</th>
+                    <th>Category</th>
+                </tr>
+
+                {% for case in test_cases %}
+                <tr>
+                    <td>{{ case.test_case_id }}</td>
+                    <td>{{ case.input }}</td>
+                    <td>{{ case.expected_output }}</td>
+                    <td>{{ case.category }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="total">
+            Total Test Cases: {{ test_cases|length }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
